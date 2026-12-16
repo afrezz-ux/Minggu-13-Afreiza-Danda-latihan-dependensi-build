@@ -1,0 +1,76 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+new file mode 100644
+index 0000000..f492292
+--- /dev/null
++++ b/.github/workflows/ci.yml
+@@ -0,0 +1,14 @@
++name: CI
++on: [push]
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v7
++      - uses: actions/setup-node@v7
++        with:
++          node-version-file: .nvmrc
++          cache: npm
++          cache-dependency-path: package-lock.json
++      - run: npm ci
++      - run: npm start
+diff --git a/.gitignore b/.gitignore
+index 504afef..c2658d7 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,2 +1 @@
+ node_modules/
+-package-lock.json
+diff --git a/.nvmrc b/.nvmrc
+new file mode 100644
+index 0000000..2dbbe00
+--- /dev/null
++++ b/.nvmrc
+@@ -0,0 +1 @@
++20.11.1
+diff --git a/package-lock.json b/package-lock.json
+new file mode 100644
+index 0000000..583d45f
+--- /dev/null
++++ b/package-lock.json
+@@ -0,0 +1,20 @@
++{
++  "name": "sk2",
++  "version": "1.0.0",
++  "lockfileVersion": 3,
++  "requires": true,
++  "packages": {
++    "": {
++      "name": "sk2",
++      "version": "1.0.0",
++      "dependencies": {
++        "ms": "2.1.3"
++      }
++    },
++    "node_modules/ms": {
++      "version": "2.1.3",
++      "resolved": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
++      "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA=="
++    }
++  }
++}
+diff --git a/package.json b/package.json
+index 1262919..234b3c9 100644
+--- a/package.json
++++ b/package.json
+@@ -2,5 +2,10 @@
+   "name": "sk2",
+   "version": "1.0.0",
+   "private": true,
+-  "scripts": { "start": "node index.js" }
++  "scripts": {
++    "start": "node index.js"
++  },
++  "dependencies": {
++    "ms": "2.1.3"
++  }
+ }
