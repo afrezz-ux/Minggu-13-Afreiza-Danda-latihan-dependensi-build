@@ -1,5 +1,5 @@
 # Tahap 1: build
-FROM node:20.11.1-alpine AS builder
+FROM node:26.14.0-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
@@ -7,7 +7,7 @@ COPY . .
 RUN npm run build && npm prune --omit=dev
 
 # Tahap 2: runtime (tanpa devDependencies dan source tambahan)
-FROM node:20.11.1-alpine
+FROM node:26.14.0-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder /app/package.json ./
